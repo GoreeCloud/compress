@@ -21,4 +21,5 @@ jobs:
       - run: cargo +1.85.0 test --locked --offline --all-targets
       - run: cargo +1.85.0 build --locked --offline --release
       - run: bash tests/interop.sh target/release/gc-compress
+      - run: python3 tests/zip_interop.py target/release/gc-compress
       - run: cargo +1.85.0 doc --locked --offline --no-deps

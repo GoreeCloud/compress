@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 //! Bounded archive recognition and restricted read-only inventory. No extraction.
 pub mod ustar;
+pub mod zip_inventory;
 pub const PREFIX_LIMIT: usize = 512;
 pub const SIGNATURES: &[(&str, &[u8])] = &[
     ("zip", b"PK\x03\x04"),

@@ -100,6 +100,7 @@ fn cli_capabilities() {
     assert!(r.status.success());
     let s = String::from_utf8(r.stdout).unwrap();
     assert_eq!(s.lines().count(), FORMATS.len());
+    assert!(s.lines().any(|l| l.starts_with("zip list=restricted-zip ")));
     assert_eq!(
         s.lines()
             .filter(|l| l.contains("list=restricted-ustar"))
@@ -111,7 +112,7 @@ fn cli_capabilities() {
         .any(|l| l.starts_with("tar-ustar list=restricted-ustar ")));
     assert!(s
         .lines()
-        .filter(|l| !l.starts_with("tar-ustar "))
+        .filter(|l| !l.starts_with("tar-ustar ") && !l.starts_with("zip "))
         .all(|l| l.contains("list=false ")));
 
     assert!(s

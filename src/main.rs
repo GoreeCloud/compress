@@ -47,10 +47,32 @@ fn main() -> ExitCode {
                 ExitCode::from(4)
             }
         },
+        Some("list-zip") => match gc_compress::zip_inventory::inventory(io::stdin().lock()) {
+            Ok(entries) => {
+                println!(
+                    "entries={} scope=zip-inventory content_verified=false",
+                    entries.len()
+                );
+                for e in entries {
+                    let kind = if e.directory { "directory" } else { "file" };
+                    println!(
+                        "{kind} size={} packed={} method={} name={:?}",
+                        e.size, e.packed_size, e.method, e.name
+                    );
+                }
+                ExitCode::SUCCESS
+            }
+            Err(e) => {
+                eprintln!("ZIP inventory refused: {e:?}");
+                ExitCode::from(4)
+            }
+        },
         Some("capabilities") => {
             for name in FORMATS {
                 let list = if *name == "tar-ustar" {
                     "restricted-ustar"
+                } else if *name == "zip" {
+                    "restricted-zip"
                 } else {
                     "false"
                 };
@@ -63,7 +85,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Some("--help") => {
-            println!("gc-compress probe < selected-file\ngc-compress list-ustar < selected-file\ngc-compress capabilities\ngc-compress --version\nAdvisory only; no extraction or creation.");
+            println!("gc-compress probe < selected-file\ngc-compress list-ustar < selected-file\ngc-compress list-zip < selected-file\ngc-compress capabilities\ngc-compress --version\nAdvisory only; no extraction or creation.");
             ExitCode::SUCCESS
         }
         _ => {

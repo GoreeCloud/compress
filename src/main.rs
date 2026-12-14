@@ -30,9 +30,31 @@ fn main() -> ExitCode {
                 ExitCode::from(3)
             }
         }
+        Some("list-ustar") => match gc_compress::ustar::inventory(io::stdin().lock()) {
+            Ok(entries) => {
+                println!(
+                    "entries={} scope=ustar-inventory content_verified=false",
+                    entries.len()
+                );
+                for e in entries {
+                    let kind = if e.directory { "directory" } else { "file" };
+                    println!("{kind} size={} name={:?}", e.size, e.name);
+                }
+                ExitCode::SUCCESS
+            }
+            Err(e) => {
+                eprintln!("USTAR inventory refused: {e:?}");
+                ExitCode::from(4)
+            }
+        },
         Some("capabilities") => {
             for name in FORMATS {
-                println!("{name} probe=signature-only extract=false create=false");
+                let list = if *name == "tar-ustar" {
+                    "restricted-ustar"
+                } else {
+                    "false"
+                };
+                println!("{name} list={list} probe=signature-only extract=false create=false");
             }
             ExitCode::SUCCESS
         }
@@ -41,7 +63,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Some("--help") => {
-            println!("gc-compress probe < selected-file\ngc-compress capabilities\ngc-compress --version\nAdvisory only; no extraction or creation.");
+            println!("gc-compress probe < selected-file\ngc-compress list-ustar < selected-file\ngc-compress capabilities\ngc-compress --version\nAdvisory only; no extraction or creation.");
             ExitCode::SUCCESS
         }
         _ => {

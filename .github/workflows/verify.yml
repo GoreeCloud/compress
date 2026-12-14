@@ -20,4 +20,5 @@ jobs:
       - run: cargo +1.85.0 clippy --locked --offline --all-targets -- -D warnings
       - run: cargo +1.85.0 test --locked --offline --all-targets
       - run: cargo +1.85.0 build --locked --offline --release
+      - run: bash tests/interop.sh target/release/gc-compress
       - run: cargo +1.85.0 doc --locked --offline --no-deps

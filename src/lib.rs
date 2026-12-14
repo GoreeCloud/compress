@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #![forbid(unsafe_code)]
-//! Advisory prefix recognition. Never validates or extracts an archive.
+//! Bounded archive recognition and restricted read-only inventory. No extraction.
+pub mod ustar;
 pub const PREFIX_LIMIT: usize = 512;
 pub const SIGNATURES: &[(&str, &[u8])] = &[
     ("zip", b"PK\x03\x04"),

@@ -100,6 +100,20 @@ fn cli_capabilities() {
     assert!(r.status.success());
     let s = String::from_utf8(r.stdout).unwrap();
     assert_eq!(s.lines().count(), FORMATS.len());
+    assert_eq!(
+        s.lines()
+            .filter(|l| l.contains("list=restricted-ustar"))
+            .count(),
+        1
+    );
+    assert!(s
+        .lines()
+        .any(|l| l.starts_with("tar-ustar list=restricted-ustar ")));
+    assert!(s
+        .lines()
+        .filter(|l| !l.starts_with("tar-ustar "))
+        .all(|l| l.contains("list=false ")));
+
     assert!(s
         .lines()
         .all(|l| l.ends_with("probe=signature-only extract=false create=false")));

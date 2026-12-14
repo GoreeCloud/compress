@@ -1,0 +1,10 @@
+[package]
+name = "gc-compress"
+version = "0.1.0-dev.1"
+edition = "2021"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+description = "Local-first bounded archive identification"
+repository = "https://github.com/GoreeCloud/compress"
+
+[dependencies]
